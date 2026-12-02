@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DEK71 โรงเรียนขุขันธ์ — TCAS &amp; SOP Interactive Arena</title>
+  <meta name="description" content="กิจกรรม Interactive แนะแนว TCAS 4 รอบ และเทคนิคการเขียน SOP ไทย–อังกฤษ สำหรับ DEK71 โรงเรียนขุขันธ์ จ.ศรีสะเกษ" />
+  <meta name="theme-color" content="#163366" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23163366'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-weight='800' font-size='28' text-anchor='middle' fill='%23b8e03c'%3E71%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- =======================================================
+       STUDENT APP VIEW (Default for QR Scan on Phones)
+       ======================================================= -->
+  <div id="student-app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brand-home-btn">
+          <span class="brand-badge">DEK71</span>
+          <div>
+            <div class="brand-title">ขุขันธ์ TCAS &amp; SOP</div>
+            <div class="brand-sub">รร.ขุขันธ์ · พี่ชาร์ป × พี่เวฟ</div>
+          </div>
+        </div>
+        <button class="profile-pill" id="edit-profile-btn" title="แก้ไขชื่อเล่น">
+          <span>👤</span>
+          <span id="header-profile-name">ตั้งชื่อเล่น</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="เมนูหลัก">
+      <button class="nav-tab active" data-tab="home">
+        <span class="tab-ico">🏠</span>
+        <span>หน้าหลัก</span>
+      </button>
+      <button class="nav-tab live-tab" data-tab="live">
+        <span class="tab-ico">📡</span>
+        <span><span class="live-dot"></span>เล่นสด</span>
+      </button>
+      <button class="nav-tab" data-tab="survivor">
+        <span class="tab-ico">🎮</span>
+        <span>Survivor</span>
+      </button>
+      <button class="nav-tab" data-tab="sop">
+        <span class="tab-ico">✍️</span>
+        <span>ร่าง SOP</span>
+      </button>
+    </nav>
+
+    <main class="container">
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="tab-home">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <div class="sticker-tag">✨ โครงการเตรียมความพร้อม TCAS DEK71</div>
+              <h1 class="hero-title">สแกนแล้วลุยเลย! <span class="hl">TCAS 4 รอบ &amp; SOP</span> สไตล์เด็กขุขันธ์</h1>
+              <p class="hero-desc">ร่วมโหวตคณะในฝันขึ้นจอใหญ่ แข่ง Quiz สดชิงรางวัล เล่นเกมจำลองเอาตัวรอด TCAS และร่าง SOP 5 ช่องพร้อมตรวจคำต้องห้ามในมือถือได้เลย!</p>
+              <div class="speaker-chips">
+                <span class="speaker-chip">🎤 พี่ชาร์ป สหโชค · TCAS 4 รอบ &amp; SOP อังกฤษ</span>
+                <span class="speaker-chip">🎤 พี่เวฟ สรวิชญ์ · SOP ภาษาไทย</span>
+              </div>
+            </div>
+            <img class="hero-art" src="./assets/slide_cover_tcas.jpg" alt="DEK71 Khukhan TCAS Illustration" />
+          </div>
+        </div>
+
+        <!-- Quick Profile Setup -->
+        <div class="card-soft" id="home-profile-card">
+          <label class="label">🪪 แนะนำตัวสั้น ๆ ก่อนเข้าสนาม (ใช้ขึ้นจอตอนแข่ง Quiz และพิมพ์ลงการ์ด DEK71)</label>
+          <div class="input-row">
+            <input type="text" id="home-name-input" class="field" maxlength="24" placeholder="ชื่อเล่น เช่น น้องปาย, ต้นกล้า, น้ำหวาน" />
+            <input type="text" id="home-class-input" class="field" maxlength="12" placeholder="ห้อง เช่น ม.5/1" />
+            <button class="btn btn-lime" id="save-profile-btn">บันทึก ✓</button>
+          </div>
+        </div>
+
+        <!-- 3 Interactive Mode Cards -->
+        <div class="mode-grid">
+          <div class="mode-card featured" data-goto="live">
+            <div>
+              <span class="mode-pill red">● LIVE ขึ้นจอโปรเจกเตอร์</span>
+              <h3>1. เล่นสดพร้อมเพื่อนทั้งห้อง</h3>
+              <p>โหวตรอบ TCAS ที่เล็งไว้ ส่งชื่อคณะในฝันขึ้น Word Cloud และแข่ง Speed Quiz สดขึ้น Leaderboard ชิงรางวัลหน้างาน!</p>
+            </div>
+            <button class="btn btn-primary btn-block">เข้าห้องเล่นสด →</button>
+          </div>
+
+          <div class="mode-card" data-goto="survivor">
+            <div>
+              <span class="mode-pill lime">🎮 เล่นเดี่ยวได้ทันที 7 ด่าน</span>
+              <h3>2. เกม TCAS Survivor</h3>
+              <p>จำลองสถานการณ์จริง TCAS 4 รอบ, The New NETSAT 2027 &amp; SOP ตอบจบลุ้นรับ <b>การ์ดสายพันธุ์ DEK71</b> เซฟลง IG Story ได้เลย!</p>
+            </div>
+            <button class="btn btn-lime btn-block">เริ่มลุย 7 ด่าน →</button>
+          </div>
+
+          <div class="mode-card" data-goto="sop">
+            <div>
+              <span class="mode-pill">✍️ ตรงตาราง 5 ช่อง ชีทหน้า 8 &amp; 16</span>
+              <h3>3. SOP 5-Box Builder &amp; Scanner</h3>
+              <p>กรอกตาราง 5 ช่องทั้งไทย–อังกฤษ พร้อม<b>ระบบสแกนคำต้องห้าม (Cliché)</b> และประกอบร่าง SOP ก๊อปกลับไปเขียนต่อได้เลย!</p>
+            </div>
+            <button class="btn btn-outline btn-block">เปิดเครื่องมือร่าง SOP →</button>
+          </div>
+        </div>
+
+        <!-- Useful Bookmarks -->
+        <div class="card-soft">
+          <div style="font-weight:800; color:var(--navy); margin-bottom:8px;">🔖 ลิงก์สำคัญสำหรับ DEK71 (กดเซฟไว้ในมือถือเลย!)</div>
+          <div class="quick-chips" style="margin:0;">
+            <a href="https://www.mytcas.com/" target="_blank" rel="noopener" class="chip-btn" style="text-decoration:none;">🌐 mytcas.com (เช็กเกณฑ์ ทปอ.)</a>
+            <a href="https://netsat.kku.ac.th/" target="_blank" rel="noopener" class="chip-btn" style="text-decoration:none;">🎯 netsat.kku.ac.th (The New NETSAT 2027)</a>
+            <a href="https://www.youtube.com/results?search_query=THE+NEW+NETSAT+2027+%E0%B8%A1%E0%B8%82+Pearson" target="_blank" rel="noopener" class="chip-btn" style="text-decoration:none;">▶️ คลิป The New NETSAT 2027</a>
+            <a href="https://www.youtube.com/results?search_query=%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%94%E0%B8%B9%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B9%83%E0%B8%99+Portfolio+SOP+Dek-D" target="_blank" rel="noopener" class="chip-btn" style="text-decoration:none;">▶️ กรรมการดูอะไรใน SOP?</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: LIVE STAGE ==================== -->
+      <section id="tab-live" class="hidden">
+        <div class="live-status-bar">
+          <div class="conn-badge">
+            <span class="status-dot" id="student-conn-dot"></span>
+            <span id="student-conn-text">กำลังเชื่อมต่อห้องสด...</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:0.78rem; color:var(--lime-bright); font-weight:700;" id="student-online-count">👥 -- คน</span>
+            <select id="student-room-select" class="room-select" aria-label="เลือกห้องกิจกรรม"></select>
+          </div>
+        </div>
+
+        <div id="student-live-stage"></div>
+      </section>
+
+      <!-- ==================== TAB 3: TCAS SURVIVOR ==================== -->
+      <section id="tab-survivor" class="hidden">
+        <div id="survivor-root"></div>
+      </section>
+
+      <!-- ==================== TAB 4: SOP 5-BOX BUILDER ==================== -->
+      <section id="tab-sop" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <div>
+              <span class="sticker-tag" style="margin-bottom:4px;">✍️ เวิร์กชอปเขียน SOP 5 ช่อง</span>
+              <h2 style="margin:0; font-size:1.25rem; color:var(--navy);">SOP 5-Box Builder &amp; Cliché Scanner</h2>
+              <div id="sop-speaker-sub" style="font-size:0.82rem; color:var(--muted); margin-top:2px;"></div>
+            </div>
+            <button class="btn btn-outline btn-sm" id="sop-clear-btn">ล้างข้อความ</button>
+          </div>
+
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="th">🇹🇭 SOP ภาษาไทย (พี่เวฟ)</button>
+            <button class="lang-btn" data-lang="en">🇬🇧 English SOP (พี่ชาร์ป)</button>
+          </div>
+
+          <div class="meter-box">
+            <div style="flex:1;">
+              <div style="font-size:0.78rem; opacity:0.9;">คะแนนความคม &amp; ความครบถ้วนของโครงร่าง SOP</div>
+              <div class="progress-track" style="margin:6px 0 0; height:11px; border-color:var(--lime);">
+                <div class="progress-fill" id="sop-meter-fill" style="width:0%;"></div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="meter-score" id="sop-meter-score">0%</div>
+              <div style="font-size:0.72rem; color:var(--lime-bright);" id="sop-flag-summary">ยังไม่พบคำต้องห้าม</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label class="label" for="sop-faculty-input">🎯 คณะ / สาขา / มหาวิทยาลัยเป้าหมาย</label>
+            <input type="text" id="sop-faculty-input" class="field" placeholder="" />
+          </div>
+
+          <div id="sop-boxes-container"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <button class="btn btn-primary" id="sop-generate-btn" style="flex:1;">✨ ประกอบร่าง SOP ของฉัน</button>
+            <button class="btn btn-lime" id="sop-demo-fill-btn">💡 ดูตัวอย่างสำเร็จรูป</button>
+          </div>
+
+          <div id="sop-result-area" class="hidden" style="margin-top:16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <h3 style="margin:0; color:var(--navy); font-size:1.05rem;">📄 โครงร่าง SOP ฉบับย่อของคุณ</h3>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-lime btn-sm" id="sop-copy-btn">📋 คัดลอกข้อความ</button>
+                <button class="btn btn-outline btn-sm" id="sop-download-btn">⬇️ บันทึกไฟล์ .txt</button>
+              </div>
+            </div>
+            <div class="draft-output" id="sop-draft-text"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>โครงการแนะแนวการเตรียมสอบ TCAS 4 รอบ &amp; การเขียน SOP ไทย–อังกฤษ · โรงเรียนขุขันธ์ จ.ศรีสะเกษ (DEK71)</div>
+      <button class="host-unlock-link" id="open-host-modal-btn">🎛️ เปิดจอวิทยากร (Host Projector Mode)</button>
+    </footer>
+  </div>
+
+  <!-- =======================================================
+       HOST PROJECTOR MODE (?host=1 or PIN 7171)
+       ======================================================= -->
+  <div id="host-app" class="host-shell hidden">
+    <div class="host-bar">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span class="brand-badge" style="font-size:0.92rem; padding:6px 12px;">HOST STAGE</span>
+        <div>
+          <div style="font-weight:800; font-size:1.05rem;">จอควบคุมกิจกรรมสด · DEK71 โรงเรียนขุขันธ์</div>
+          <div style="font-size:0.78rem; color:var(--lime-bright);" id="host-conn-info">กำลังเชื่อมต่อ Realtime...</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span style="background:rgba(184,224,60,0.2); border:1.5px solid var(--lime); padding:6px 12px; border-radius:999px; font-weight:800; color:var(--lime-bright);" id="host-online-badge">👥 ออนไลน์ 0 คน</span>
+        <select id="host-room-select" class="room-select" style="padding:7px 10px; font-size:0.86rem;"></select>
+        <button class="btn btn-danger btn-sm" id="host-reset-btn">🔄 รีเซ็ตห้อง</button>
+        <button class="btn btn-outline btn-sm" id="host-exit-btn">← กลับหน้ามือถือ</button>
+      </div>
+    </div>
+
+    <div class="host-nav" id="host-stage-nav">
+      <button class="host-stage-btn active" data-stage="lobby">1. 📱 Lobby &amp; QR Code</button>
+      <button class="host-stage-btn" data-stage="poll">2. 📊 Live Poll (เล็งรอบไหน)</button>
+      <button class="host-stage-btn" data-stage="dream">3. 🌟 คณะในฝัน DEK71 Wall</button>
+      <button class="host-stage-btn" data-stage="quiz_tcas">4. ⚡ Quiz สด: TCAS 4 รอบ (5 ข้อ)</button>
+      <button class="host-stage-btn" data-stage="quiz_sop">5. ✍️ Quiz สด: จับผิด SOP (4 ข้อ)</button>
+    </div>
+
+    <div class="host-canvas" id="host-canvas"></div>
+  </div>
+
+  <!-- =======================================================
+       MODALS (Profile Edit & Host PIN)
+       ======================================================= -->
+  <div id="profile-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin:0 0 10px; color:var(--navy);">🪪 แก้ไขชื่อเล่น &amp; ห้องเรียน</h3>
+      <label class="label">ชื่อเล่น</label>
+      <input type="text" id="modal-name-input" class="field" maxlength="24" placeholder="เช่น น้องปาย, ต้นกล้า" style="margin-bottom:10px;" />
+      <label class="label">ห้องเรียน</label>
+      <input type="text" id="modal-class-input" class="field" maxlength="12" placeholder="เช่น ม.5/1" style="margin-bottom:14px;" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" id="close-profile-modal">ยกเลิก</button>
+        <button class="btn btn-lime btn-sm" id="confirm-profile-modal">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="host-pin-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px; color:var(--navy);">🎛️ เข้าสู่จอวิทยากร (Host Mode)</h3>
+      <p style="margin:0 0 12px; font-size:0.84rem; color:var(--muted);">สำหรับพี่ชาร์ป / พี่เวฟ ฉายขึ้นจอโปรเจกเตอร์เพื่อควบคุม Poll, Word Cloud และ Live Quiz (รหัสวิทยากร: <b>7171</b>)</p>
+      <input type="password" id="host-pin-input" class="field" inputmode="numeric" maxlength="6" placeholder="กรอกรหัสผ่าน 4 หลัก" style="margin-bottom:12px;" />
+      <div id="host-pin-err" class="hidden" style="color:var(--danger); font-size:0.8rem; font-weight:700; margin-bottom:8px;">รหัสไม่ถูกต้อง กรุณาลองใหม่</div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" id="close-host-modal">ยกเลิก</button>
+        <button class="btn btn-primary btn-sm" id="confirm-host-modal">เข้าสู่โหมดวิทยากร</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pinned CDN libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
